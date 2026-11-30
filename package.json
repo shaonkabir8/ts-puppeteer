@@ -1,11 +1,12 @@
 {
-  "name": "ts-puppeteer",
+  "name": "scaffold-automation",
   "version": "1.0.0",
-  "description": "A minimal project generator for Puppeteer and TypeScript with a Jest setup: yarn create ts-puppeteer my-project",
+  "description": "scaffold-automation: Puppeteer + TypeScript + Jest project generator — ts-puppeteer provider. yarn create ts-puppeteer my-project",
   "author": "Shaon Kabir <shaonkabir8>",
-  "homepage": "https://github.com/shaonkabir8/ts-puppeteer#readme",
+  "homepage": "https://shaonkabir8.github.io/ts-puppeteer",
   "license": "MIT",
   "keywords": [
+    "scaffold-automation",
     "typescript",
     "puppeteer",
     "jest",

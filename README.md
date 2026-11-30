@@ -1,10 +1,10 @@
-# ts-puppeteer
+# scaffold-automation
 
-> A minimal project generator for Puppeteer and TypeScript with a Jest setup 🚀
+> Provider-agnostic browser automation scaffolding — current provider: **ts-puppeteer** (Puppeteer + TypeScript + Jest) 🚀
 
-`ts-puppeteer` scaffolds a ready-to-run web-automation project: Puppeteer,
-TypeScript, Jest tests, ESLint, Prettier and secure browser defaults — all
-wired up, so you never repeat that setup by hand again.
+`scaffold-automation` is the ecosystem. `ts-puppeteer` is the current Puppeteer + TypeScript provider.
+It scaffolds a ready-to-run web-automation project: Puppeteer, TypeScript, Jest tests, ESLint,
+Prettier and secure browser defaults — all wired up, so you never repeat that setup by hand again.
 
 ## The problem it solves
 
