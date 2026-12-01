@@ -65,14 +65,14 @@ async function create(options, ctx) {
     };
   }
 
+  // bin/create-ts-puppeteer.js already prints its own "✅ Created ..." +
+  // "Next steps:" block (verified in its source), and stdio is inherited
+  // above, so that output is already on the user's screen. Returning
+  // nextSteps: [] here tells Core not to print a second, duplicate banner.
   return {
     success: true,
     projectPath: path.join(ctx.cwd, options.name),
-    nextSteps: [
-      `cd ${options.name}`,
-      'npm install',
-      'npm test',
-    ],
+    nextSteps: [],
   };
 }
 

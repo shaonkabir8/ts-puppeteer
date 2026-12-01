@@ -163,18 +163,24 @@ async function run(argv) {
 
   const existedBefore = fs.existsSync(targetDir);
 
-  console.log(`Creating project with ${provider.label}...`);
+  console.log(`Using ${provider.label}:\n`);
   const result = await provider.create(validation.options, { cwd, logger: console });
 
   if (!result.success) {
-    console.error(`✖ Project creation failed: ${result.error || 'unknown error'}`);
+    console.error(`\n✖ Project creation failed: ${result.error || 'unknown error'}`);
     cleanupIfOwnedByThisRun(targetDir, existedBefore);
     return 1;
   }
 
-  console.log('✔ Project created successfully.\n');
-  console.log('Next steps:');
-  result.nextSteps.forEach((s) => console.log(`  ${s}`));
+  // A provider's create() may already have printed its own completion
+  // banner and next steps (e.g. via inherited subprocess stdio). Only
+  // print Core's own banner when the provider didn't, so the user never
+  // sees two "done" messages for one run.
+  if (result.nextSteps.length > 0) {
+    console.log('\n✔ Project created successfully.\n');
+    console.log('Next steps:');
+    result.nextSteps.forEach((s) => console.log(`  ${s}`));
+  }
   return 0;
 }
 
