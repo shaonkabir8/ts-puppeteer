@@ -14,6 +14,15 @@ module.exports = {
     // Plain-JS CLI unit + integration tests added in Phase 1
     '<rootDir>/tests/**/*.test.js',
   ],
+  // Skip browser-launch tests on platforms where Chrome has no prebuilt binary
+  // (e.g. Android/arm64 via Termux). Set SKIP_BROWSER_TESTS=true to activate.
+  // Desktop CI: leave unset so index.test.ts runs normally.
+  testPathIgnorePatterns: [
+    '/node_modules/',
+    ...(process.env.SKIP_BROWSER_TESTS === 'true'
+      ? ['<rootDir>/src/tests/index.test.ts']
+      : []),
+  ],
   // Puppeteer 23+ ships ESM-only entry points; babel-jest converts them and
   // their ESM-only dependencies (puppeteer-core) to CommonJS so Jest can load them.
   transform: {

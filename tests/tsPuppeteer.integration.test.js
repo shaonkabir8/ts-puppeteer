@@ -63,9 +63,12 @@ describe('create() against the real bin/create-ts-puppeteer.js', () => {
     const result = await tsPuppeteer.create(options, ctx());
 
     expect(result.success).toBe(true);
-    expect(result.nextSteps).toEqual(
-      expect.arrayContaining([expect.stringContaining('cd my-automation')]),
-    );
+    // patch 5 (fix-banner) intentionally changed tsPuppeteer provider to
+    // return nextSteps:[] because the generator already prints its own
+    // "Next steps:" block via inherited stdio. Asserting [] is the correct
+    // contract — a future provider that does NOT print its own banner would
+    // return a populated array and Core would print it.
+    expect(result.nextSteps).toEqual([]);
 
     const projectDir = path.join(tmpCwd, 'my-automation');
     expect(fs.existsSync(path.join(projectDir, 'package.json'))).toBe(true);
