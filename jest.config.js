@@ -8,7 +8,12 @@ module.exports = {
   testEnvironment: 'node',
   clearMocks: true,
   coverageDirectory: 'coverage',
-  testMatch: ['<rootDir>/src/tests/**/*.test.ts'],
+  testMatch: [
+    // Original TypeScript tests for the existing generator
+    '<rootDir>/src/tests/**/*.test.ts',
+    // Plain-JS CLI unit + integration tests added in Phase 1
+    '<rootDir>/tests/**/*.test.js',
+  ],
   // Puppeteer 23+ ships ESM-only entry points; babel-jest converts them and
   // their ESM-only dependencies (puppeteer-core) to CommonJS so Jest can load them.
   transform: {
