@@ -1,0 +1,42 @@
+--- a/package.json
++++ b/package.json
+@@ -1,9 +1,9 @@
+ {
+   "name": "scaffold-automation",
+   "version": "1.0.0",
+-  "description": "scaffold-automation: Puppeteer + TypeScript + Jest project generator — ts-puppeteer provider. yarn create ts-puppeteer my-project",
++  "description": "scaffold-automation: provider-based project scaffolding CLI. First provider: ts-puppeteer (Puppeteer + TypeScript + Jest).",
+   "author": "Shaon Kabir <shaonkabir8>",
+-  "homepage": "https://shaonkabir8.github.io/ts-puppeteer",
++  "homepage": "https://shaonkabir8.github.io/scaffold-automation/",
+   "license": "MIT",
+   "keywords": [
+     "scaffold-automation",
+@@ -20,10 +20,14 @@
+     "node": ">=18"
+   },
+   "bin": {
+-    "create-ts-puppeteer": "bin/create-ts-puppeteer.js"
++    "create-ts-puppeteer": "bin/create-ts-puppeteer.js",
++    "scaffold-automation": "bin/create-scaffold-automation.js",
++    "create-scaffold-automation": "bin/create-scaffold-automation.js"
+   },
+   "files": [
+     "bin",
++    "src/cli",
++    "src/providers",
+     "templates"
+   ],
+   "scripts": {
+@@ -60,9 +64,9 @@
+   },
+   "repository": {
+     "type": "git",
+-    "url": "git+https://github.com/shaonkabir8/ts-puppeteer.git"
++    "url": "git+https://github.com/shaonkabir8/scaffold-automation.git"
+   },
+   "bugs": {
+-    "url": "https://github.com/shaonkabir8/ts-puppeteer/issues"
++    "url": "https://github.com/shaonkabir8/scaffold-automation/issues"
+   }
+ }
