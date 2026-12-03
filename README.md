@@ -1,524 +1,180 @@
-<div align="center">
+# scaffold-automation
 
-```
-██╗   ██╗███████╗ ██████╗ ██╗  ██╗ █████╗
-██║   ██║╚══███╔╝██╔═══██╗██║  ██║██╔══██╗
-██║   ██║  ███╔╝ ██║   ██║███████║███████║
-██║   ██║ ███╔╝  ██║   ██║██╔══██║██╔══██║
-╚██████╔╝███████╗╚██████╔╝██║  ██║██║  ██║
- ╚═════╝ ╚══════╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝
-```
+> Provider-based browser automation scaffolding. Run one command, get a working Puppeteer + TypeScript + Jest project. 🚀
 
-**`uzoha-backend`**
-
-*TikTok × IMO — reimagined. Anonymous. Live. Monetized.*
+[![CI](https://github.com/shaonkabir8/scaffold-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/shaonkabir8/scaffold-automation/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/scaffold-automation.svg)](https://www.npmjs.com/package/scaffold-automation)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Node ≥18](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](https://nodejs.org)
 
 ---
 
-![Node](https://img.shields.io/badge/Node.js-20_LTS-339933?style=flat-square&logo=nodedotjs)
-![Express](https://img.shields.io/badge/Express-ESM-000000?style=flat-square&logo=express)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase_RLS-4169E1?style=flat-square&logo=postgresql)
-![Redis](https://img.shields.io/badge/Redis-Upstash-DC382D?style=flat-square&logo=redis)
-![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=flat-square&logo=flutter)
-![JWT](https://img.shields.io/badge/JWT-RS256-000000?style=flat-square&logo=jsonwebtokens)
-![Socket.io](https://img.shields.io/badge/Socket.io-WSS-010101?style=flat-square&logo=socketdotio)
-![AWS S3](https://img.shields.io/badge/AWS-S3_+_CloudFront-FF9900?style=flat-square&logo=amazonaws)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+## The problem it solves
 
-</div>
+Every new Puppeteer automation project starts the same way: install `puppeteer`, `typescript`, `ts-node`, `jest`, `ts-jest`, the `@types/*` packages, wire a `tsconfig.json`, a `jest.config.js`, linting, formatting and a browser-launch config — before writing a single line of automation. `scaffold-automation` does that once so you start from a working baseline every time.
 
 ---
 
-## 🧬 What is Uzoha?
+## Requirements
 
-> **Uzoha** is not another TikTok clone.
-
-It's a **hybrid social platform** where short-form video meets live communication — wrapped with a layer of **anonymous identity**, **real-time monetization**, and **live-room interaction** that no current mainstream app combines in one place.
-
-Think:
-- 📱 **TikTok** feed (but with voice replies on comments)
-- 📞 **IMO/WhatsApp** calls (but coin-metered and creator-monetized)
-- 🎭 **Anonymous mode** (real identity fully isolated — not just a username change)
-- 🏆 **Contests** (creator-vs-creator, audience-voted, prize pool)
-- 🔴 **Live rooms** (multi-host, real-time gifting, tipping)
-- 💰 **Provider mode** (creators monetize calls, DMs, content)
+- **Node.js 18+** (the generator only; created projects work best on Node 22+)
+- npm ≥ 9 or yarn ≥ 1.22
+- Network access to npm (Chrome for Testing downloads on first `npm install` inside the created project)
 
 ---
 
-## ⚡ Why It's Unique
+## Create a project
 
-| Feature | TikTok | Instagram | IMO | **Uzoha** |
-|---|---|---|---|---|
-| Short-form feed | ✅ | ✅ | ❌ | ✅ |
-| Voice comment replies | ❌ | ❌ | ❌ | ✅ |
-| Anonymous mode (identity-isolated) | ❌ | ❌ | ❌ | ✅ |
-| Coin-metered live calls | ❌ | ❌ | ❌ | ✅ |
-| Creator-monetized calls | ❌ | ❌ | ❌ | ✅ |
-| Live rooms (multi-host) | ✅ | ✅ | ❌ | ✅ |
-| Contests with prize pool | ❌ | ❌ | ❌ | ✅ |
-| Provider / expert mode | ❌ | ❌ | ❌ | ✅ |
-| RS256 JWT + Redis session | — | — | — | ✅ |
-| RLS enforced at DB layer | — | — | — | ✅ |
-
-**No app on the internet combines all of this in one platform.**
-
----
-
-## 🏗️ Architecture
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                        CLIENT LAYER                         │
-│              Flutter 3.x  (iOS + Android)                   │
-│           Riverpod + Dio  |  Socket.io client               │
-└────────────────────────┬────────────────────────────────────┘
-                         │  HTTPS / WSS
-┌────────────────────────▼────────────────────────────────────┐
-│                        API LAYER                            │
-│              Node.js 20 LTS + Express (ESM)                 │
-│    Helmet │ XSS-Clean │ Rate-Limit │ CORS Whitelist         │
-│    JWT RS256 Middleware │ Joi Validation                     │
-└──────┬───────────────────────────────┬───────────────────────┘
-       │                               │
-┌──────▼──────┐                ┌───────▼──────┐
-│  PostgreSQL │                │    Redis     │
-│  (Supabase) │                │  (Upstash)   │
-│  RLS ON     │                │              │
-│  ─────────  │                │  ──────────  │
-│  profiles   │                │  refresh:*   │
-│  posts      │                │  blacklist:* │
-│  follows    │                │  rate-limit  │
-│  calls      │                │  cache:feed  │
-│  wallet_txn │                │  call:state  │
-│  anon_prof  │                │  balance:*   │
-└─────────────┘                └──────────────┘
-       │
-┌──────▼──────────────────────┐
-│        MEDIA LAYER          │
-│  AWS S3 + CloudFront CDN    │
-│  HLS Streaming (Bull Queue) │
-│  Video Processing Jobs      │
-└─────────────────────────────┘
+```bash
+npm init scaffold-automation
 ```
 
-### Request Flow
+The interactive selector appears, choose **Puppeteer Scaffold (ts-puppeteer)**, enter a project name, done.
 
+Pass the name directly to skip the prompt:
+
+```bash
+npm init scaffold-automation my-project
 ```
-Request
-  │
-  ▼
-Rate Limiter (Redis)
-  │
-  ▼
-Auth Middleware (JWT RS256 verify → jti blacklist check)
-  │
-  ▼
-Joi Validation
-  │
-  ▼
-Controller (req/res only)
-  │
-  ▼
-Service (business logic + Redis cache)
-  │
-  ▼
-Repository (parameterized SQL only)
-  │
-  ▼
-PostgreSQL (RLS enforced)
+
+Non-interactive (CI):
+
+```bash
+npm init scaffold-automation -- --provider ts-puppeteer --name my-project --yes
+```
+
+Legacy commands still work:
+
+```bash
+npx create-ts-puppeteer my-project
+npm create ts-puppeteer@latest my-project
+yarn create ts-puppeteer my-project
+```
+
+After scaffolding:
+
+```bash
+cd my-project
+npm install       # installs deps and downloads Chrome for Testing
+npm start         # runs the demo automation
+npm test          # runs the Jest suite
 ```
 
 ---
 
-## 📦 Tech Stack
-
-### Backend
-| Layer | Tech |
-|---|---|
-| Runtime | Node.js 20 LTS (ESM) |
-| Framework | Express.js |
-| Database | PostgreSQL via Supabase (RLS) |
-| Cache / Sessions | Redis via Upstash |
-| Auth | JWT RS256 — 15m access / 30d refresh |
-| Realtime | Socket.io (WSS) |
-| Media | AWS S3 + CloudFront (HLS) |
-| Jobs | Bull Queue (video processing) |
-| Search | Elasticsearch |
-| Push | Firebase Cloud Messaging |
-| Payments | SSLCommerz (BDT) + Stripe |
-| Subscriptions | RevenueCat |
-| Security | Helmet + XSS-Clean + Rate-Limit |
-| Validation | Joi |
-| Logging | Winston |
-| Testing | Jest |
-
-### Mobile
-| Layer | Tech |
-|---|---|
-| Framework | Flutter 3.x |
-| State | Riverpod |
-| HTTP | Dio |
-| Platform | iOS + Android |
-
----
-
-## 👤 User Identity System
+## What you get
 
 ```
-┌─────────────────────────────────────────────────┐
-│                   USER TYPES                    │
-├────────────────┬────────────────┬───────────────┤
-│   GUEST        │   NORMAL       │   ANONYMOUS   │
-│                │                │               │
-│ Read-only      │ Full access    │ Isolated      │
-│ No auth        │ JWT session    │ identity      │
-│ Public feed    │ Wallet         │               │
-│ Public profile │ Calls          │ real_user_id  │
-│                │ Follow/Post    │ NEVER exposed │
-└────────────────┴────────────────┴───────────────┘
-                          │
-                          │  switch (no re-login)
-                          ▼
-              JWT re-issued with:
-              active_mode: "anonymous"
-              active_profile_id: anon_profile_id
-```
-
-Anonymous mode is **not** just a display name change.
-Real identity is cryptographically separated at the **JWT**, **Redis**, and **DB layer** simultaneously.
-
----
-
-## 🗂️ Folder Structure
-
-```
-uzoha-backend/
+my-project/
+├── lib/
+│   └── browserConfig.ts     # Puppeteer launch config (secure defaults)
 ├── src/
-│   ├── config/
-│   │   ├── env.js           # Central config
-│   │   ├── db.js            # pg pool
-│   │   ├── redis.js         # session + cache
-│   │   └── logger.js        # Winston
-│   ├── middlewares/
-│   │   ├── auth.middleware.js
-│   │   ├── rateLimit.middleware.js
-│   │   └── security.middleware.js
-│   ├── modules/
-│   │   ├── auth/
-│   │   │   ├── auth.validation.js
-│   │   │   ├── auth.repository.js
-│   │   │   ├── auth.service.js
-│   │   │   ├── auth.controller.js
-│   │   │   ├── auth.routes.js
-│   │   │   └── __tests__/
-│   │   ├── profile/
-│   │   │   ├── profile.validation.js
-│   │   │   ├── profile.repository.js
-│   │   │   ├── profile.service.js
-│   │   │   ├── profile.controller.js
-│   │   │   ├── profile.routes.js
-│   │   │   └── __tests__/
-│   │   ├── feed/            # Module 3 →
-│   │   ├── post/            # Module 4 →
-│   │   ├── wallet/          # Module 5 →
-│   │   └── call/            # Module 6 →
-│   └── server.js
-├── migrations/
-│   ├── 001_auth_system.sql
-│   ├── 002_profile_system.sql
-│   └── ...
-├── keys/
-│   ├── private.pem          # RS256 private
-│   └── public.pem           # RS256 public
-├── .env                     # Never commit
+│   ├── index.ts             # Automation entry point
+│   └── tests/
+│       └── index.test.ts    # Jest test against a local HTTP server
 ├── .env.example
+├── .gitignore
+├── .prettierrc
+├── eslint.config.mjs
+├── jest.config.js
 ├── package.json
-└── jest.config.js
+├── tsconfig.json
+└── README.md
 ```
 
 ---
 
-## 🗺️ Module Roadmap
+## Scripts (in every generated project)
 
-```
- ████████████████████████░░░░░░░░░░░░░░░░░░░░  ~20%
-```
-
-### ✅ Module 1 — Auth + Core Infrastructure `[LOCKED]`
-- [x] Express server (ESM)
-- [x] PostgreSQL pool (Supabase)
-- [x] Redis client (Upstash)
-- [x] JWT RS256 (private/public key)
-- [x] Register / Login / Refresh / Logout
-- [x] Refresh token rotation + jti blacklist
-- [x] Helmet + XSS-Clean + Rate-Limit + CORS
-- [x] Winston logger
-- [x] `001_auth_system.sql` migration
+| Script | What it does |
+|---|---|
+| `npm start` | Runs `src/index.ts` with `ts-node` |
+| `npm run build` | Compiles TypeScript → `dist/` |
+| `npm test` | Runs the Jest suite |
+| `npm run test:watch` | Jest in watch mode |
+| `npm run lint` | ESLint (flat config) |
+| `npm run lint:fix` | ESLint auto-fix |
+| `npm run format` | Prettier |
 
 ---
 
-### ✅ Module 2.1 — Profile System `[COMPLETE]`
-- [x] Normal profile CRUD
-- [x] Anonymous profile isolation
-- [x] Mode switch (JWT re-issue, no re-login)
-- [x] Privacy enforcement (`is_private_locked`)
-- [x] `real_user_id` never in public response
-- [x] Redis cache (`profile:*` 300s TTL)
-- [x] `002_profile_system.sql` migration
-- [x] Jest unit tests
+## Configuration
 
----
-
-### 🔜 Module 2.2 — Follow System `[NEXT]`
-- [ ] Follow / Unfollow
-- [ ] Follow request (private accounts)
-- [ ] Accept / Reject request
-- [ ] Followers / Following lists (cursor paginated)
-- [ ] Follow state in profile response
-- [ ] Redis cache invalidation on follow change
-
----
-
-### 📅 Module 3 — Feed System
-- [ ] Explore feed (cursor paginated)
-- [ ] Following feed
-- [ ] Anonymous feed
-- [ ] Redis cache (60s TTL)
-- [ ] Elasticsearch integration
-
----
-
-### 📅 Module 4 — Post System
-- [ ] Create post (video upload → S3)
-- [ ] HLS processing (Bull Queue)
-- [ ] Voice comment reply
-- [ ] Reactions (optimistic-UI safe)
-- [ ] Delete / Archive
-
----
-
-### 📅 Module 5 — Wallet System
-- [ ] Top-up (SSLCommerz BDT / Stripe)
-- [ ] Balance check (Redis 5s TTL)
-- [ ] Atomic deduction (`SELECT FOR UPDATE`)
-- [ ] Transaction history
-- [ ] Gateway webhook idempotency
-
----
-
-### 📅 Module 6 — Call System
-- [ ] Initiate / Accept / Reject
-- [ ] Server-side billing (`setInterval`)
-- [ ] Rate from Redis (1hr cache)
-- [ ] Call state in Redis (restart-safe)
-- [ ] Emit `call:ended` on balance exhaustion
-
----
-
-### 📅 Module 7 — Live Rooms
-- [ ] Create / Join / Leave room
-- [ ] Multi-host support
-- [ ] Real-time gifting
-- [ ] Audience tipping
-
----
-
-### 📅 Module 8 — Contests
-- [ ] Create contest
-- [ ] Submit entry
-- [ ] Audience voting
-- [ ] Prize pool distribution
-
----
-
-### 📅 Module 9 — Anonymous Mode (Advanced)
-- [ ] Anonymous subscription flow
-- [ ] Direct anonymous signup
-- [ ] RevenueCat integration
-
----
-
-### 📅 Module 10 — Provider Mode
-- [ ] Expert/creator registration
-- [ ] Call rate setting
-- [ ] Earnings dashboard
-- [ ] Payout system
-
----
-
-## 🔐 Security Model
-
-```
-Layer 1 — Transport
-  HTTPS only. CORS whitelist. Helmet headers.
-
-Layer 2 — Rate Limiting
-  Global: 100 req/15min (Redis distributed)
-  Auth: 10 req/15min (brute-force protection)
-
-Layer 3 — Authentication
-  JWT RS256. 15min access token.
-  Refresh: 30d, Redis-stored, rotated on use.
-  jti per session → blacklist on logout.
-
-Layer 4 — Authorization
-  Middleware: verify token → check blacklist → attach user.
-  RLS: PostgreSQL Row Level Security (Supabase).
-
-Layer 5 — Data
-  All SQL: parameterized only. Zero string concat.
-  anonymous_profiles.real_user_id: never in API response.
-  Passwords: bcrypt cost 12. Never plain text.
-
-Layer 6 — Transactions
-  Wallet: BEGIN + SELECT FOR UPDATE + COMMIT/ROLLBACK.
-  Gateway webhooks: gateway_ref UNIQUE idempotency.
-```
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 20 LTS
-- PostgreSQL (Supabase account)
-- Redis (Upstash account)
-- AWS S3 bucket + CloudFront distribution
-- RSA key pair (RS256)
-
-### Generate RSA Keys
-```bash
-mkdir -p keys
-openssl genrsa -out keys/private.pem 2048
-openssl rsa -in keys/private.pem -pubout -out keys/public.pem
-```
-
-### Install
-```bash
-git clone https://github.com/shaonkabir8/uzoha-backend.git
-cd uzoha-backend
-npm install
-```
-
-### Environment
 ```bash
 cp .env.example .env
-# Fill in all values — see .env.example
 ```
 
-### Run Migrations
+| Variable | Purpose |
+|---|---|
+| `TARGET_URL` | URL visited by the demo script |
+| `PUPPETEER_CHROME_ARGS` | Extra Chrome flags (e.g. `--no-sandbox` in root CI containers) |
+| `PUPPETEER_PROFILE_DIR` | Optional persistent browser profile directory |
+| `PUPPETEER_EXECUTABLE_PATH` | Path to a system Chrome/Chromium |
+
+### Secure browser defaults
+
+`lib/browserConfig.ts` enforces:
+
+- **Sandbox on** — no `--no-sandbox` unless you explicitly pass it via `PUPPETEER_CHROME_ARGS`
+- **TLS verification always on** — certificates are always verified, never bypassed
+- **No spoofed UA** — no hardcoded user-agent string
+- **Temporary profiles** — fresh profile per launch; set `PUPPETEER_PROFILE_DIR` to persist one
+
+---
+
+## Development (this repository)
+
 ```bash
-psql $DATABASE_URL -f migrations/001_auth_system.sql
-psql $DATABASE_URL -f migrations/002_profile_system.sql
+npm install
+npm run lint       # ESLint 9 flat config
+npm test           # all test suites
+npm run build      # tsc → dist/
 ```
 
-### Start
+| Test file | What it covers |
+|---|---|
+| `src/tests/generator.test.ts` | Generator CLI — scaffold, name rules, no-overwrite, `--help` |
+| `src/tests/browserConfig.test.ts` | Secure defaults and `PUPPETEER_*` env handling |
+| `src/tests/index.test.ts` | Real browser run against a local HTTP server |
+| `tests/core.test.js` | CLI core — selector, dispatch, exit codes, cancel, cleanup |
+| `tests/tsPuppeteer.integration.test.js` | Adapter end-to-end against the real generator |
+
+On Android/Termux where Chrome is unavailable:
+
 ```bash
-# Development
-npm run dev
-
-# Production
-npm start
+SKIP_BROWSER_TESTS=true npm test
 ```
 
-### Test
-```bash
-npm test
-# or specific module
-npm test -- --testPathPattern=auth
-```
+See [CHANGELOG.md](CHANGELOG.md) for notable changes.
 
 ---
 
-## 🌐 API Reference
+## Troubleshooting
 
-### Auth
-```
-POST /api/v1/auth/register
-POST /api/v1/auth/login
-POST /api/v1/auth/refresh
-POST /api/v1/auth/logout
-```
-
-### Profile
-```
-GET    /api/v1/profile/me
-PUT    /api/v1/profile/me
-GET    /api/v1/profile/:username
-POST   /api/v1/profile/switch-mode
-GET    /api/v1/profile/anonymous/me
-PUT    /api/v1/profile/anonymous/me
-```
-
-### Response Format (all endpoints)
-```json
-{
-  "success": true,
-  "data": {},
-  "message": "Operation successful",
-  "pagination": {
-    "cursor": "...",
-    "has_more": true
-  }
-}
-```
+| Symptom | Fix |
+|---|---|
+| `No usable sandbox!` / running as root | `PUPPETEER_CHROME_ARGS="--no-sandbox --disable-setuid-sandbox"` in `.env` |
+| Chrome download fails | Set `PUPPETEER_EXECUTABLE_PATH` to a system Chrome, or see [pptr.dev](https://pptr.dev/guides/configuration#environment-variables) |
+| `Could not find Chrome` | `npx puppeteer browsers install chrome` |
+| Tests hang | A previous browser process is still running — kill it and retry |
+| `npm init scaffold-automation` does nothing | Ensure npm ≥ 9 and you have registry access |
 
 ---
 
-## ⚡ Redis Key Map
+## Contributing
 
-| Key Pattern | Purpose | TTL |
-|---|---|---|
-| `refresh:{userId}:{jti}` | Session store | 30d |
-| `blacklist:{jti}` | Revoked tokens | 30d |
-| `profile:{username}` | Public profile cache | 300s |
-| `profile:own:{userId}` | Own profile cache | 300s |
-| `profile:anon:{userId}` | Anon profile cache | 300s |
-| `profile:mode:{userId}` | Active mode cache | 300s |
-| `feed:explore:{cursor}` | Explore feed | 60s |
-| `balance:{userId}` | Wallet balance | 5s |
-| `call:rate:{userId}` | Call rate | 1hr |
-| `call:state:{callId}` | Live call state | until end |
-| `rl:{ip}` | Rate limit counter | 15min |
+See [CONTRIBUTING.md](CONTRIBUTING.md). Quick version:
+
+1. Fork, clone, `npm install`
+2. `git checkout -b feat/my-change`
+3. Commit following [Conventional Commits](https://www.conventionalcommits.org/)
+4. `npm run lint && npm test` before pushing
+5. Open a PR against `master`
+
+Issues: [github.com/shaonkabir8/scaffold-automation/issues](https://github.com/shaonkabir8/scaffold-automation/issues)
 
 ---
 
-## 📊 Database Schema Overview
+## License
 
-```
-users ──────────────────────────────────────────────┐
-  │                                                  │
-  ├── profiles (1:1)                                 │
-  │     └── follows (M:M via profiles)               │
-  │                                                  │
-  ├── anonymous_profiles (1:1, real_user_id hidden)  │
-  │                                                  │
-  ├── posts ─── reactions                            │
-  │         └── comments                             │
-  │                                                  │
-  ├── wallet_transactions                            │
-  │                                                  │
-  └── calls ─── call_rates                          │
-                                                     │
-[RLS policies enforce row-level access per user_id]─┘
-```
-
----
-
-## 🧑‍💻 Developer
-
-**Shaon Kabir** — `@shaonkabir8`
-
-Solo developer. Night owl 🦉. Building the platform nobody built yet.
-
-> *"Backend-first. Ship clean. No shortcuts."*
-
----
-
-<div align="center">
-
-**[⭐ Star this repo](https://github.com/shaonkabir8/uzoha-backend)** if you find it useful.
-
-`uzoha-backend` · Node.js 20 · ESM · RS256 · RLS · Production-grade
-
-</div>
+MIT — see [LICENSE](LICENSE).
