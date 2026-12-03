@@ -3,16 +3,16 @@ import tseslint from 'typescript-eslint';
 import prettier from 'eslint-config-prettier';
 
 export default tseslint.config(
-  {
-    ignores: ['dist/', 'coverage/', 'node_modules/', 'tmp/'],
-  },
-
+  { ignores: ['dist/', 'coverage/', 'node_modules/', 'tmp/'] },
   eslint.configs.recommended,
-
   ...tseslint.configs.recommended,
-
   {
-    files: ['**/*.js', '**/*.cjs'],
+    files: [
+      '**/jest.config.js',
+      '**/bin/**/*.js',
+      '**/src/cli/**/*.js',
+      '**/src/providers/**/*.js',
+    ],
     languageOptions: {
       sourceType: 'commonjs',
       globals: {
@@ -22,41 +22,44 @@ export default tseslint.config(
         require: 'readonly',
         __dirname: 'readonly',
         __filename: 'readonly',
-        setImmediate: 'readonly',
       },
     },
     rules: {
       '@typescript-eslint/no-require-imports': 'off',
     },
   },
-
   {
-    files: ['**/tests/**/*.js', '**/tests/**/*.cjs'],
+    files: ['**/tests/**/*.js'],
     languageOptions: {
+      sourceType: 'commonjs',
       globals: {
+        process: 'readonly',
+        console: 'readonly',
+        module: 'readonly',
+        require: 'readonly',
+        __dirname: 'readonly',
+        __filename: 'readonly',
         describe: 'readonly',
-        test: 'readonly',
         it: 'readonly',
+        test: 'readonly',
         expect: 'readonly',
-        jest: 'readonly',
-        beforeEach: 'readonly',
-        afterEach: 'readonly',
         beforeAll: 'readonly',
         afterAll: 'readonly',
+        beforeEach: 'readonly',
+        afterEach: 'readonly',
+        jest: 'readonly',
       },
     },
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off',
+    },
   },
-
   {
     files: ['**/*.ts'],
     rules: {
-      '@typescript-eslint/no-unused-vars': [
-        'error',
-        { argsIgnorePattern: '^_' },
-      ],
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       'no-console': 'warn',
     },
   },
-
   prettier,
 );
