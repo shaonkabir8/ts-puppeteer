@@ -7,8 +7,6 @@ export default tseslint.config(
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    // CommonJS scripts: jest config, existing generator CLI,
-    // and the Phase 1 CLI core + provider adapter.
     files: [
       '**/jest.config.js',
       '**/bin/**/*.js',
@@ -38,7 +36,6 @@ export default tseslint.config(
     },
   },
   {
-    // Plain-JS Jest test files added in Phase 1.
     files: ['**/tests/**/*.js'],
     languageOptions: {
       sourceType: 'commonjs',
