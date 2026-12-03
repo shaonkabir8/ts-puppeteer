@@ -7,8 +7,12 @@ export default tseslint.config(
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    // CommonJS scripts: jest.config.js and the generator CLI.
-    files: ['**/jest.config.js', '**/bin/**/*.js'],
+    files: [
+      '**/jest.config.js',
+      '**/bin/**/*.js',
+      '**/src/cli/**/*.js',
+      '**/src/providers/**/*.js',
+    ],
     languageOptions: {
       sourceType: 'commonjs',
       globals: {
@@ -21,7 +25,32 @@ export default tseslint.config(
       },
     },
     rules: {
-      // The generator and jest config are CommonJS on purpose (npx entry point).
+      '@typescript-eslint/no-require-imports': 'off',
+    },
+  },
+  {
+    files: ['**/tests/**/*.js'],
+    languageOptions: {
+      sourceType: 'commonjs',
+      globals: {
+        process: 'readonly',
+        console: 'readonly',
+        module: 'readonly',
+        require: 'readonly',
+        __dirname: 'readonly',
+        __filename: 'readonly',
+        describe: 'readonly',
+        it: 'readonly',
+        test: 'readonly',
+        expect: 'readonly',
+        beforeAll: 'readonly',
+        afterAll: 'readonly',
+        beforeEach: 'readonly',
+        afterEach: 'readonly',
+        jest: 'readonly',
+      },
+    },
+    rules: {
       '@typescript-eslint/no-require-imports': 'off',
     },
   },
