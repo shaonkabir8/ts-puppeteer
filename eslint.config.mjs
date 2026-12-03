@@ -7,6 +7,8 @@ export default tseslint.config(
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
   {
+    // CommonJS scripts: jest config, existing generator CLI,
+    // and the Phase 1 CLI core + provider adapter.
     files: [
       '**/jest.config.js',
       '**/bin/**/*.js',
@@ -22,6 +24,13 @@ export default tseslint.config(
         require: 'readonly',
         __dirname: 'readonly',
         __filename: 'readonly',
+        setImmediate: 'readonly',
+        clearImmediate: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
+        setInterval: 'readonly',
+        clearInterval: 'readonly',
+        Buffer: 'readonly',
       },
     },
     rules: {
@@ -29,6 +38,7 @@ export default tseslint.config(
     },
   },
   {
+    // Plain-JS Jest test files added in Phase 1.
     files: ['**/tests/**/*.js'],
     languageOptions: {
       sourceType: 'commonjs',
@@ -39,6 +49,13 @@ export default tseslint.config(
         require: 'readonly',
         __dirname: 'readonly',
         __filename: 'readonly',
+        setImmediate: 'readonly',
+        clearImmediate: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
+        setInterval: 'readonly',
+        clearInterval: 'readonly',
+        Buffer: 'readonly',
         describe: 'readonly',
         it: 'readonly',
         test: 'readonly',
